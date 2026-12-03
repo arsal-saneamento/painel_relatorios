@@ -76,7 +76,8 @@ table{width:100%;border-collapse:collapse}
 .rel thead th{position:sticky;top:0;background:var(--cinza);color:var(--suave);font-weight:600;font-size:13px;text-align:left;padding:9px 12px;cursor:pointer;white-space:nowrap}
 .rel td{padding:9px 12px;border-bottom:1px solid var(--linha);font-size:14px}
 .rel tbody tr:hover{background:#f7f8fa}
-.rolagem{max-height:560px;overflow:auto}
+.rolagem{max-height:488px;overflow:auto}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .vazio{padding:36px;text-align:center;color:var(--suave)}
 .contagem{font-size:13px;color:var(--suave);font-weight:400;margin-left:6px}
 /* lateral */
@@ -91,7 +92,7 @@ table{width:100%;border-collapse:collapse}
 .rodape{max-width:1180px;margin:0 auto;padding:18px 24px 30px;font-size:12.5px;color:var(--suave);border-top:1px solid var(--linha)}
 .leaflet-popup-content{font-family:'Inter',Arial,sans-serif;font-size:13px;line-height:1.5}
 @media(max-width:1180px){nav.menu{display:none}}
-@media(max-width:980px){.pagina{grid-template-columns:1fr}.abas{gap:28px}}
+@media(max-width:980px){.pagina{grid-template-columns:1fr}.duas{grid-template-columns:1fr}.abas{gap:28px}}
 @media(max-width:640px){.marca .org,.marca .sep{display:none}}
 @media(max-width:600px){.ind thead th.tend,.ind td.tend{display:none}.topo .in,.barra .in,.pagina{padding-left:16px;padding-right:16px}}
 </style>
@@ -123,31 +124,22 @@ table{width:100%;border-collapse:collapse}
 <main class="pagina" id="inicio">
   <section>
     <div class="tituloLinha"><h1 id="titulo">Alagoas</h1><div class="baixar"><span>Baixar dados</span><a class="btn" href="#" id="baixarCsv">CSV completo</a><a class="btn" href="#" id="baixarFiltro">CSV do filtro</a></div></div>
-    <div class="abas" role="tablist">
-      <button class="ativa" data-aba="geral">Visão geral</button>
-      <button data-aba="mun">Por município</button>
-    </div>
-
-    <div id="aba-geral">
-      <h2 style="margin-top:0">Fiscalização</h2>
-      <div class="caixa"><table class="ind"><thead><tr><th>Indicador</th><th class="num">Valor mais recente</th><th class="tend">Tendência</th></tr></thead><tbody id="indicadores"></tbody></table></div>
-    </div>
-    <div id="aba-mun" hidden>
-      <h2 style="margin-top:0">Relatórios por município</h2>
-      <div class="caixa rolagem"><table class="rel" id="tabMun"></table></div>
-    </div>
-
-    <h2 id="mapa-sec">Mapa <span class="contagem" id="mapaCont"></span></h2>
+    <h2 id="mapa-sec" style="margin-top:0">Mapa <span class="contagem" id="mapaCont"></span></h2>
     <div class="caixa"><div id="mapa"></div><div class="legenda" id="legenda"></div></div>
 
-    <h2 id="evolucao">Evolução</h2>
-    <div class="caixa"><div class="grafico">
-      <div class="alterna"><button data-modo="ano" class="ativa">Por ano</button><button data-modo="mes">Por mês</button></div>
-      <div style="height:300px"><canvas id="graf"></canvas></div>
-    </div></div>
-
-    <h2 id="relatorios">Relatórios <span class="contagem" id="relCont"></span></h2>
-    <div class="caixa rolagem"><table class="rel"><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div>
+    <div class="duas">
+      <div>
+        <h2 id="evolucao">Evolução</h2>
+        <div class="caixa"><div class="grafico">
+          <div class="alterna"><button data-modo="ano" class="ativa">Por ano</button><button data-modo="mes">Por mês</button></div>
+          <div style="height:420px"><canvas id="graf"></canvas></div>
+        </div></div>
+      </div>
+      <div>
+        <h2 id="relatorios">Relatórios <span class="contagem" id="relCont"></span></h2>
+        <div class="caixa rolagem"><table class="rel"><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -232,7 +224,7 @@ function minigraf(s){
     <text x="2" y="${pad+3}" font-size="8" fill="#8a94a1">${max}</text><text x="2" y="${h-pad+3}" font-size="8" fill="#8a94a1">0</text>
     <text x="${pad}" y="${h-2}" font-size="8" fill="#8a94a1">${x0}</text><text x="${w-pad-16}" y="${h-2}" font-size="8" fill="#8a94a1">${x1}</text>${pts}</svg>`;
 }
-function indicadores(dados){
+function indicadores(dados){ if(!document.getElementById("indicadores")) return;
   const recente=Math.max(0,...dados.map(r=>r.ano));
   const lin=[
     ['Relatórios de fiscalização (total)', d=>d.length],
@@ -249,7 +241,7 @@ function indicadores(dados){
 }
 
 /* abas */
-function tabelaGrupo(id, dados, chave, rot){
+function tabelaGrupo(id, dados, chave, rot){ if(!document.getElementById(id)) return;
   const anos=[...new Set(dados.map(r=>r.ano))].filter(Boolean).sort((a,b)=>b-a).slice(0,6);
   const g={}; dados.forEach(r=>{(g[r[chave]]||(g[r[chave]]={t:0,a:{},ult:''})); const x=g[r[chave]]; x.t++; x.a[r.ano]=(x.a[r.ano]||0)+1;
     const k=r.ano*100+r.mesNum; if(!x.k||k>x.k){x.k=k;x.ult=`${r.mes}/${r.ano}`;}});
@@ -327,9 +319,6 @@ function ligar(){
   IDS.forEach(id=>document.getElementById(id).addEventListener('change',atualizar));
   document.getElementById('fBusca').addEventListener('input',atualizar);
   document.getElementById('chips').addEventListener('click',e=>{const id=e.target.dataset.limpa; if(id){document.getElementById(id).value='';atualizar();}});
-  document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));
-    ['geral','mun'].forEach(a=>document.getElementById('aba-'+a).hidden=a!==b.dataset.aba);}));
   document.querySelectorAll('.alterna button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.alterna button').forEach(x=>x.classList.toggle('ativa',x===b)); est.modo=b.dataset.modo; desenharGrafico(filtro());}));
   document.getElementById('cab').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.k; if(!k) return;
