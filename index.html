@@ -125,17 +125,12 @@ table{width:100%;border-collapse:collapse}
     <div class="tituloLinha"><h1 id="titulo">Alagoas</h1><div class="baixar"><span>Baixar dados</span><a class="btn" href="#" id="baixarCsv">CSV completo</a><a class="btn" href="#" id="baixarFiltro">CSV do filtro</a></div></div>
     <div class="abas" role="tablist">
       <button class="ativa" data-aba="geral">Visão geral</button>
-      <button data-aba="prest">Por prestadora</button>
       <button data-aba="mun">Por município</button>
     </div>
 
     <div id="aba-geral">
       <h2 style="margin-top:0">Fiscalização</h2>
       <div class="caixa"><table class="ind"><thead><tr><th>Indicador</th><th class="num">Valor mais recente</th><th class="tend">Tendência</th></tr></thead><tbody id="indicadores"></tbody></table></div>
-    </div>
-    <div id="aba-prest" hidden>
-      <h2 style="margin-top:0">Relatórios por prestadora</h2>
-      <div class="caixa rolagem"><table class="rel" id="tabPrest"></table></div>
     </div>
     <div id="aba-mun" hidden>
       <h2 style="margin-top:0">Relatórios por município</h2>
@@ -325,7 +320,7 @@ function baixar(dados, nome){
 }
 
 function atualizar(){
-  const d=filtro(); chips(); indicadores(d); tabelaGrupo('tabPrest',d,'prest','Prestadora'); tabelaGrupo('tabMun',d,'mun','Município');
+  const d=filtro(); chips(); indicadores(d); tabelaGrupo('tabMun',d,'mun','Município');
   desenharMapa(d); desenharGrafico(d); desenharTabela(d);
 }
 function ligar(){
@@ -334,7 +329,7 @@ function ligar(){
   document.getElementById('chips').addEventListener('click',e=>{const id=e.target.dataset.limpa; if(id){document.getElementById(id).value='';atualizar();}});
   document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));
-    ['geral','prest','mun'].forEach(a=>document.getElementById('aba-'+a).hidden=a!==b.dataset.aba);}));
+    ['geral','mun'].forEach(a=>document.getElementById('aba-'+a).hidden=a!==b.dataset.aba);}));
   document.querySelectorAll('.alterna button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.alterna button').forEach(x=>x.classList.toggle('ativa',x===b)); est.modo=b.dataset.modo; desenharGrafico(filtro());}));
   document.getElementById('cab').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.k; if(!k) return;
