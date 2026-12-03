@@ -73,11 +73,11 @@ table{width:100%;border-collapse:collapse}
 .alterna{display:flex;gap:0;margin:0 0 10px}
 .alterna button{font:inherit;font-size:13px;border:1px solid var(--linha);background:#fff;color:var(--azul);padding:5px 12px;cursor:pointer}
 .alterna button.ativa{background:var(--azul);color:#fff;border-color:var(--azul)}
-.rel thead th{position:sticky;top:0;background:var(--cinza);color:var(--suave);font-weight:600;font-size:13px;text-align:left;padding:9px 12px;cursor:pointer;white-space:nowrap}
-.rel td{padding:9px 12px;border-bottom:1px solid var(--linha);font-size:14px}
+.rel thead th{position:sticky;top:0;background:var(--cinza);color:var(--suave);font-weight:600;font-size:13px;text-align:left;padding:9px 10px;cursor:pointer;white-space:nowrap}
+.rel td{padding:9px 10px;border-bottom:1px solid var(--linha);font-size:14px;white-space:nowrap}.rel td:first-child{white-space:normal;min-width:120px}
 .rel tbody tr:hover{background:#f7f8fa}
 .rolagem{max-height:488px;overflow:auto}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.duas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start}
 .vazio{padding:36px;text-align:center;color:var(--suave)}
 .contagem{font-size:13px;color:var(--suave);font-weight:400;margin-left:6px}
 /* lateral */
@@ -292,14 +292,14 @@ function desenharGrafico(dados){
 }
 
 /* tabela de relatórios */
-const COLS=[['mun','Município'],['tipo','Tipo'],['escopo','Escopo'],['prest','Prestadora'],['ano','Ano'],['mes','Mês'],['link','Relatório']];
+const COLS=[['mun','Município'],['tipo','Tipo'],['escopo','Escopo'],['prest','Prestadora'],['ano','Ano'],['mes','Mês'],['link','']];
 function desenharTabela(dados){
   document.getElementById('cab').innerHTML=COLS.map(([k,t])=>`<th data-k="${k}">${t}${est.ordem.k===k?(est.ordem.d>0?' ▲':' ▼'):''}</th>`).join('');
   const s=[...dados].sort((a,b)=>{const k=est.ordem.k,d=est.ordem.d; let A=a[k],B=b[k];
     if(k==='ano'){A=a.ano*100+a.mesNum;B=b.ano*100+b.mesNum;} if(typeof A==='string'){A=A.toLowerCase();B=B.toLowerCase();}
     return A<B?-d:A>B?d:0;});
   document.getElementById('corpo').innerHTML=s.length?s.map(r=>`<tr><td><b>${esc(r.mun)}</b></td><td>${esc(r.tipo)}</td><td>${esc(r.escopo)}</td>
-    <td>${esc(r.prest)}</td><td>${r.ano}</td><td>${r.mes}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Abrir PDF</a>`:'—'}</td></tr>`).join('')
+    <td>${esc(r.prest)}</td><td>${r.ano}</td><td>${r.mes}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">PDF</a>`:'—'}</td></tr>`).join('')
     :'<tr><td class="vazio" colspan="7">Nenhum relatório com esses filtros.</td></tr>';
   document.getElementById('relCont').textContent=`(${s.length})`;
 }
