@@ -44,7 +44,11 @@ nav.menu a:hover{color:var(--navy)}
 .filtros{display:flex;gap:8px;flex-wrap:wrap}
 .filtros select{font:inherit;font-size:13px;border:1px solid var(--linha);background:#fff;color:var(--tinta);padding:7px 8px;border-radius:2px}
 /* página */
-.pagina{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+.pagina{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.tituloLinha{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 14px}.tituloLinha h1{margin:0}
+.baixar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--suave)}
+.baixar .btn{border:1px solid var(--linha);background:var(--branco);color:var(--azul);padding:7px 12px;text-decoration:none;font-weight:500}.baixar .btn:hover{border-color:var(--azul)}
+table.rel,table.ind{width:100%}
 h1{font-size:30px;font-weight:700;letter-spacing:-.4px;margin:4px 0 14px;color:var(--tinta)}
 .abas{display:flex;gap:56px;border-bottom:1px solid var(--linha);margin-bottom:22px}
 .abas button{background:none;border:0;padding:8px 0 10px;font:inherit;font-size:16px;font-weight:600;color:var(--tinta);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -98,7 +102,7 @@ table{width:100%;border-collapse:collapse}
     <img src="arsal.png" alt="ARSAL - Agência Reguladora de Serviços Públicos do Estado de Alagoas" width="130" height="46">
     <i class="sep"></i>
     <span class="org"><b>Superintendência Técnica de Regulação e Fiscalização de Saneamento (SUPSAN)</b>
-      <span><b>GEFSAN</b> · Gerência de Fiscalização Operacional de Saneamento</span></span>
+      <span>Gerência de Fiscalização Operacional de Saneamento (GEFSAN)</span></span>
   </a>
   <nav class="menu">
     <a href="#inicio">Início</a><a href="#mapa-sec">Mapa</a><a href="#evolucao">Evolução</a><a href="#relatorios">Relatórios</a>
@@ -118,7 +122,7 @@ table{width:100%;border-collapse:collapse}
 
 <main class="pagina" id="inicio">
   <section>
-    <h1 id="titulo">Alagoas</h1>
+    <div class="tituloLinha"><h1 id="titulo">Alagoas</h1><div class="baixar"><span>Baixar dados</span><a class="btn" href="#" id="baixarCsv">CSV completo</a><a class="btn" href="#" id="baixarFiltro">CSV do filtro</a></div></div>
     <div class="abas" role="tablist">
       <button class="ativa" data-aba="geral">Visão geral</button>
       <button data-aba="prest">Por prestadora</button>
@@ -151,14 +155,6 @@ table{width:100%;border-collapse:collapse}
     <div class="caixa rolagem"><table class="rel"><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div>
   </section>
 
-  <aside class="lado">
-    <div class="caixa">
-      <div class="item"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div>
-        <div><b>Baixar dados</b><a href="#" id="baixarCsv">CSV</a> &nbsp; <a href="#" id="baixarFiltro">CSV (filtro atual)</a></div></div>
-      <div class="item"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6zM14 2v6h6"/></svg></div>
-        <div><b>Relatórios em PDF</b><span>Abra cada relatório na tabela abaixo</span></div></div>
-    </div>
-  </aside>
 </main>
 <footer class="rodape" id="rodape"></footer>
 
