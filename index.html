@@ -89,7 +89,7 @@ table{width:100%;border-collapse:collapse}
 .item .ico{width:46px;height:46px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;flex:none;color:#7b8794}
 .item b{display:block;font-size:16px;font-weight:600;color:var(--tinta)}
 .item a,.item span{font-size:13px}
-.rodape{max-width:1180px;margin:0 auto;padding:18px 24px 30px;font-size:12.5px;color:var(--suave);border-top:1px solid var(--linha)}
+.rodape{max-width:1180px;margin:0 auto;padding:18px 24px 30px;font-size:12.5px;color:var(--suave);border-top:1px solid var(--linha);text-align:center;line-height:1.7}
 .leaflet-popup-content{font-family:'Inter',Arial,sans-serif;font-size:13px;line-height:1.5}
 @media(max-width:1180px){nav.menu{display:none}}
 @media(max-width:980px){.pagina{grid-template-columns:1fr}.duas{grid-template-columns:1fr}.abas{gap:28px}}
@@ -143,7 +143,7 @@ table{width:100%;border-collapse:collapse}
   </section>
 
 </main>
-<footer class="rodape" id="rodape"></footer>
+<footer class="rodape" id="rodape">Agência Reguladora de Serviços Públicos do Estado de Alagoas (ARSAL)<br>© 2027</footer>
 
 <script>
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrZdieVDnUZNbT6FQTNpooN316DwSG6p7h79pjWr8j2I9QwvBndzzVngXausNF53DuHoM5Fm4XaRmD/pub?gid=1395499672&single=true&output=csv";
@@ -328,7 +328,6 @@ function ligar(){
 }
 (async()=>{
   await carregar(); montarFiltros(); iniciarMapa(); ligar(); atualizar();
-  document.getElementById('rodape').textContent=`ARSAL · Agência Reguladora de Serviços Públicos do Estado de Alagoas · SUPSAN · GEFSAN · ${TODOS.length} relatórios de fiscalização`;
 })();
 </script>
 </body>
